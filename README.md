@@ -56,6 +56,14 @@ Six transcriptionally defined B-cell populations were characterised:
 - FCRL5-enriched memory-like B cells
 - Antibody-secreting cells
 
+![B-cell subtype UMAP](bcell_subtype_umap.png)
+
+*UMAP visualisation of six transcriptionally defined B-cell populations.*
+
+![B-cell marker gene expression](bcell_marker_dotplot.png)
+
+*Marker gene expression across refined B-cell subtypes.*
+
 These annotations provided the transcriptional framework for subsequent BCR repertoire analysis.
 
 ### 3. Paired BCR integration and clonal expansion

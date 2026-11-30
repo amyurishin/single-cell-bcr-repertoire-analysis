@@ -102,6 +102,14 @@ Within FCRL5-enriched memory-like B cells, D7 detection was observed for 54.76% 
 
 These findings demonstrate an association between baseline clonal abundance and subsequent detection, rather than direct evidence of biological persistence.
 
+### Integrated Repertoire Characteristics
+
+![Integrated repertoire characteristics](integrated_repertoire_characteristics.png)
+
+*Integrated analysis of subtype-specific clonal expansion,
+CDR3 length characteristics, temporal repertoire overlap,
+and longitudinal clonotype detection.*
+
 ## Computational and Statistical Methods
 
 - Single-cell quality control and doublet detection
@@ -135,30 +143,99 @@ These findings demonstrate an association between baseline clonal abundance and 
 - Matplotlib
 - Seaborn
 
-## Repository Structure
+## Analytical Workflow
 
-```text
-single-cell-bcr-repertoire-analysis/
-├── README.md
-├── environment.yml
-├── .gitignore
-├── B_cell_research_portfolio.pdf
-├── notebooks/
-│   ├── 01_scRNA_QC.ipynb
-│   ├── 02_scRNA_clustering.ipynb
-│   ├── 03_B_cell_subtyping.ipynb
-│   └── 04_BCR_repertoire_analysis.ipynb
-├── figures/
-└── results/
-```
+| Notebook | Analysis | Key Methods |
+|---|---|---|
+| [01](01_scRNA_QC.ipynb) | scRNA-seq quality control | Cell and gene filtering, mitochondrial content assessment, doublet detection |
+| [02](02_scRNA_clustering.ipynb) | Transcriptional clustering | HVG selection, PCA, UMAP, Leiden clustering, marker-based annotation |
+| [03](03_B_cell_characterisation.ipynb) | B-cell characterisation | B-cell-specific reclustering, marker gene analysis, subtype annotation |
+| [04](04_bcr_repertoire_analysis.ipynb) | BCR repertoire analysis | Paired-chain integration, clonotype identification, clonal expansion, diversity, CDR3 analysis and longitudinal repertoire overlap |
 
 ## Reproducibility
 
-The analysis is organised into four sequential Jupyter notebooks, covering preprocessing, transcriptional characterisation, and immune repertoire analysis.
+### Computational Environment
 
-Intermediate datasets and analytical summaries were generated throughout the workflow. Validation checks were performed to assess data integrity, annotation completeness, clonotype consistency, and exported result dimensions.
+The analysis was developed using Python 3.11 in JupyterLab
+within a dedicated Conda environment.
 
-The original dataset is available through GEO accession GSE175524. Raw sequencing data and large intermediate datasets are not included in this repository.
+The computational environment is documented in
+`environment.yml`.
+
+### Environment Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/amyurishin/single-cell-bcr-repertoire-analysis.git
+cd single-cell-bcr-repertoire-analysis
+```
+
+Create and activate the Conda environment:
+
+```bash
+conda env create -f environment.yml
+conda activate bcelltest
+```
+
+Launch JupyterLab from the project root directory:
+
+```bash
+jupyter lab
+```
+
+### Data Availability
+
+The original single-cell transcriptomic and BCR sequencing
+data are publicly available through NCBI GEO:
+
+[GSE175524](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE175524)
+
+The present analysis focuses on donor 94 at D0 and D7.
+
+Raw sequencing data and large intermediate datasets are
+not included in this repository. Users should obtain the
+original datasets and configure the input and output paths
+specified in each notebook.
+
+### Execution Order
+
+The notebooks should be executed sequentially:
+
+1. `01_scRNA_QC.ipynb`
+2. `02_scRNA_clustering.ipynb`
+3. `03_B_cell_characterisation.ipynb`
+4. `04_bcr_repertoire_analysis.ipynb`
+
+Each notebook documents its analytical objectives,
+methodology, parameter selection, validation checks,
+results and biological interpretation.
+
+Intermediate datasets generated in earlier notebooks
+serve as inputs for subsequent analyses.
+
+### Validation and Quality Assurance
+
+Validation checks were incorporated throughout the
+analytical workflow, including:
+
+- Cell barcode matching between scRNA-seq and BCR data
+- Verification of paired heavy- and light-chain information
+- Assessment of missing or invalid receptor sequences
+- Clonotype consistency checks
+- Sampling-depth normalisation
+- Multiple-testing correction
+- Verification of exported dataset dimensions
+
+### Reproducibility Notes
+
+Notebook outputs are retained to facilitate inspection
+of the analytical workflow and results without requiring
+the complete dataset to be downloaded.
+
+The workflow was developed and executed in a local
+macOS environment. Additional dependency or path
+configuration may be required on other systems.
 
 ## Limitations and Future Directions
 
